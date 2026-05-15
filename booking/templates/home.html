@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hazio Arena</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+        }
+
+        /* Navbar */
+
+        .navbar{
+
+            background:#020617;
+
+            padding:20px 50px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            position:sticky;
+
+            top:0;
+
+            z-index:1000;
+
+            box-shadow:0px 0px 10px rgba(0,0,0,0.5);
+
+        }
+
+        .logo{
+
+            font-size:32px;
+
+            font-weight:bold;
+
+            color:#38bdf8;
+
+            letter-spacing:2px;
+
+        }
+
+        .menu a{
+
+            color:white;
+
+            text-decoration:none;
+
+            margin-left:25px;
+
+            font-size:18px;
+
+            transition:0.3s;
+
+        }
+
+        .menu a:hover{
+
+            color:#38bdf8;
+
+        }
+
+        /* Hero Section */
+
+        .hero{
+
+            height:90vh;
+
+            background:url("/media/images/football.jpg");
+
+            background-size:cover;
+
+            background-position:center;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            text-align:center;
+
+            position:relative;
+
+        }
+
+        .hero::before{
+
+            content:'';
+
+            position:absolute;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(0,0,0,0.7);
+
+        }
+
+        .hero-content{
+
+            position:relative;
+
+            z-index:1;
+
+            width:80%;
+
+        }
+
+        .hero-content h1{
+
+            font-size:70px;
+
+            margin-bottom:20px;
+
+            color:#38bdf8;
+
+        }
+
+        .hero-content p{
+
+            font-size:24px;
+
+            margin-bottom:35px;
+
+            color:#e2e8f0;
+
+        }
+
+        .hero-btn{
+
+            padding:16px 35px;
+
+            background:#38bdf8;
+
+            color:black;
+
+            text-decoration:none;
+
+            border-radius:10px;
+
+            font-size:20px;
+
+            font-weight:bold;
+
+            transition:0.3s;
+
+        }
+
+        .hero-btn:hover{
+
+            background:white;
+
+            transform:scale(1.05);
+
+        }
+
+        /* Sports Section */
+
+        .section-title{
+
+            text-align:center;
+
+            margin-top:70px;
+
+            font-size:45px;
+
+            color:#38bdf8;
+
+        }
+
+        .sports-container{
+
+            width:90%;
+
+            margin:50px auto;
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+            gap:30px;
+
+        }
+
+        .card{
+
+            background:#1e293b;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            transition:0.4s;
+
+            box-shadow:0px 0px 15px rgba(0,0,0,0.5);
+
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:0px 0px 25px rgba(56,189,248,0.5);
+
+        }
+
+        .card img{
+
+            width:100%;
+
+            height:250px;
+
+            object-fit:cover;
+
+        }
+
+        .card-content{
+
+            padding:25px;
+
+            text-align:center;
+
+        }
+
+        .card-content h2{
+
+            margin-bottom:18px;
+
+            font-size:30px;
+
+        }
+
+        .btn{
+
+            display:inline-block;
+
+            padding:12px 25px;
+
+            background:#38bdf8;
+
+            color:black;
+
+            text-decoration:none;
+
+            border-radius:8px;
+
+            font-weight:bold;
+
+            transition:0.3s;
+
+        }
+
+        .btn:hover{
+
+            background:white;
+
+            transform:scale(1.05);
+
+        }
+
+        /* About Section */
+
+        .about{
+
+            width:85%;
+
+            margin:90px auto;
+
+            text-align:center;
+
+            line-height:1.9;
+
+        }
+
+        .about h2{
+
+            margin-bottom:25px;
+
+            font-size:45px;
+
+            color:#38bdf8;
+
+        }
+
+        .about p{
+
+            color:#cbd5e1;
+
+            font-size:20px;
+
+        }
+
+        /* Rules Section */
+
+        .rules{
+
+            width:85%;
+
+            margin:80px auto;
+
+        }
+
+        .rules h2{
+
+            text-align:center;
+
+            font-size:45px;
+
+            margin-bottom:40px;
+
+            color:#38bdf8;
+
+        }
+
+        .rules ul{
+
+            list-style:none;
+
+        }
+
+        .rules ul li{
+
+            background:#1e293b;
+
+            margin-bottom:15px;
+
+            padding:18px;
+
+            border-radius:10px;
+
+            font-size:18px;
+
+        }
+
+        /* Footer */
+
+        footer{
+
+            background:#020617;
+
+            text-align:center;
+
+            padding:30px;
+
+            margin-top:70px;
+
+            color:#cbd5e1;
+
+            font-size:18px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            HAZIO ARENA
+        </div>
+
+        <div class="menu">
+
+            <a href="/">Home</a>
+
+            <a href="#sports">Sports</a>
+
+            <a href="#about">About</a>
+
+            <a href="#rules">Rules</a>
+
+        </div>
+
+    </div>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Welcome to Hazio Arena</h1>
+
+            <p>
+                Premium Turf Booking for Cricket, Football, Tennis,
+                Badminton & Swimming
+            </p>
+
+            <a href="#sports" class="hero-btn">
+                Book Your Slot
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Sports Section -->
+
+    <h1 class="section-title" id="sports">
+        Choose Your Sport
+    </h1>
+
+    <div class="sports-container">
+
+        <!-- Cricket -->
+
+        <div class="card">
+
+            <img src="/media/images/cricket.jpg" alt="Cricket">
+
+            <div class="card-content">
+
+                <h2>🏏 Cricket</h2>
+
+                <a href="/cricket/" class="btn">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Football -->
+
+        <div class="card">
+
+            <img src="/media/images/football.jpg" alt="Football">
+
+            <div class="card-content">
+
+                <h2>⚽ Football</h2>
+
+                <a href="/football/" class="btn">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Tennis -->
+
+        <div class="card">
+
+            <img src="/media/images/tennis.jpg" alt="Tennis">
+
+            <div class="card-content">
+
+                <h2>🎾 Tennis</h2>
+
+                <a href="/tennis/" class="btn">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Badminton -->
+
+        <div class="card">
+
+            <img src="/media/images/badminton.jpg" alt="Badminton">
+
+            <div class="card-content">
+
+                <h2>🏸 Badminton</h2>
+
+                <a href="/badminton/" class="btn">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Swimming -->
+
+        <div class="card">
+
+            <img src="/media/images/swimming.jpg" alt="Swimming">
+
+            <div class="card-content">
+
+                <h2>🏊 Swimming</h2>
+
+                <a href="/swimming/" class="btn">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- About Section -->
+
+    <section class="about" id="about">
+
+        <h2>About Hazio Arena</h2>
+
+        <p>
+            Hazio Arena is a professional sports booking platform where
+            users can easily reserve premium sports facilities online.
+            Enjoy high-quality turf grounds, professional maintenance,
+            and a smooth booking experience for all major sports.
+        </p>
+
+    </section>
+
+    <!-- Rules Section -->
+
+    <section class="rules" id="rules">
+
+        <h2>Rules & Regulations</h2>
+
+        <ul>
+
+            <li>1. Please arrive 15 minutes before your booking time.</li>
+
+            <li>2. Outside food and alcohol are strictly prohibited.</li>
+
+            <li>3. Do not throw waste inside the turf area.</li>
+
+            <li>4. Proper sports shoes are mandatory.</li>
+
+            <li>5. Smoking is not allowed inside the arena.</li>
+
+            <li>6. Players are responsible for their personal belongings.</li>
+
+            <li>7. Damaging arena property will result in penalties.</li>
+
+            <li>8. Swimming pool users must wear proper swimwear.</li>
+
+            <li>9. Follow staff instructions at all times.</li>
+
+            <li>10. Maintain discipline and sportsmanship.</li>
+
+        </ul>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 Hazio Arena | All Rights Reserved
+
+    </footer>
+
+</body>
+
+</html>
